@@ -22,6 +22,7 @@ export interface ProjectItem {
     primary?: boolean;
   }[];
   architectureSteps?: string[];
+  imageSrc?: string;
 }
 
 export interface ExperienceItem {
@@ -348,28 +349,12 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'research-gap-fitness',
-    title: 'Research Gap Identification in Gym & Fitness Technology',
-    subtitle: 'Literature Synthesis & Behavioral Dropout ML Formulation',
-    category: 'ai-ml',
-    categoryLabel: 'Applied ML Research',
-    summary:
-      'Team literature investigation challenging four hidden assumptions in personalized workout guidance, identifying an unresolved gap connecting engagement decay with adaptive motivation.',
-    highlights: [
-      'Investigated fitness behavior, motivation, and exercise adherence literature, demonstrating that motivational support and real-time workout guidance are isolated in prior work.',
-      'Proposed an ML-based behavioral prediction framework using attendance, consistency, session behavior, and completion signals to detect disengagement early.',
-      'Formulated the unresolved integration problem into a concrete, testable machine learning research direction.',
-    ],
-    tech: ['Literature Synthesis', 'Behavioral ML Design', 'Feature Engineering', 'Research Methodology'],
-    metrics: [{ label: 'Focus', value: 'Adherence & Motivation' }],
-    links: [],
-  },
-  {
     id: 'prestige-property',
     title: 'Prestige Property Connect',
     subtitle: 'Full-Stack 3D Real Estate Platform',
     category: 'fullstack',
     categoryLabel: 'Full-Stack Web & 3D',
+    imageSrc: '/assets/aistudio/prestige_project_17bfe96a.png',
     summary:
       'Responsive real estate web platform featuring an interactive Three.js / React Three Fiber 3D hero, Framer Motion scroll choreography, and Supabase backend.',
     highlights: [
@@ -393,6 +378,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Production Client Web Application',
     category: 'fullstack',
     categoryLabel: 'Client Production Site',
+    imageSrc: '/assets/aistudio/image_cf18c255.png',
     summary:
       'End-to-end design, engineering, and live production deployment of the official corporate website for Parisha Marketing.',
     highlights: [
@@ -408,6 +394,46 @@ export const PROJECTS: ProjectItem[] = [
         primary: true,
       },
     ],
+  },
+  {
+    id: 'chess-game',
+    title: 'Chess Game (C++ & SFML)',
+    subtitle: 'Two-Player Desktop GUI & Authentication System',
+    category: 'systems',
+    categoryLabel: 'Desktop GUI & OOP',
+    imageSrc: '/assets/aistudio/Screenshot_2026-04-08_154645_364c82c1.png',
+    summary:
+      'Interactive two-player chess application built in C++ and SFML featuring complete legal move validation, turn management, check/checkmate detection, and an OOP login system.',
+    highlights: [
+      'Implemented full board state logic, piece-specific movement rules, turn enforcement, and check/checkmate evaluation.',
+      'Engineered an interactive graphical interface with SFML and user login persistence grounded in OOP principles.',
+    ],
+    tech: ['C++', 'SFML', 'OOP', 'Game Logic', 'Git'],
+    metrics: [{ label: 'Engine', value: 'C++ / SFML' }],
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/Laiba-Tahir29/chess-game',
+        primary: true,
+      },
+    ],
+  },
+  {
+    id: 'research-gap-fitness',
+    title: 'Research Gap Identification in Gym & Fitness Technology',
+    subtitle: 'Literature Synthesis & Behavioral Dropout ML Formulation',
+    category: 'ai-ml',
+    categoryLabel: 'Applied ML Research',
+    summary:
+      'Team literature investigation challenging four hidden assumptions in personalized workout guidance, identifying an unresolved gap connecting engagement decay with adaptive motivation.',
+    highlights: [
+      'Investigated fitness behavior, motivation, and exercise adherence literature, demonstrating that motivational support and real-time workout guidance are isolated in prior work.',
+      'Proposed an ML-based behavioral prediction framework using attendance, consistency, session behavior, and completion signals to detect disengagement early.',
+      'Formulated the unresolved integration problem into a concrete, testable machine learning research direction.',
+    ],
+    tech: ['Literature Synthesis', 'Behavioral ML Design', 'Feature Engineering', 'Research Methodology'],
+    metrics: [{ label: 'Focus', value: 'Adherence & Motivation' }],
+    links: [],
   },
   {
     id: 'huffman-coding',
@@ -427,28 +453,6 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: 'GitHub Repository',
         url: 'https://github.com/Laiba-Tahir29/HUFFMAN-CODING-PROJECT',
-        primary: true,
-      },
-    ],
-  },
-  {
-    id: 'chess-game',
-    title: 'Chess Game (C++ & SFML)',
-    subtitle: 'Two-Player Desktop GUI & Authentication System',
-    category: 'systems',
-    categoryLabel: 'Desktop GUI & OOP',
-    summary:
-      'Interactive two-player chess application built in C++ and SFML featuring complete legal move validation, turn management, check/checkmate detection, and an OOP login system.',
-    highlights: [
-      'Implemented full board state logic, piece-specific movement rules, turn enforcement, and check/checkmate evaluation.',
-      'Engineered an interactive graphical interface with SFML and user login persistence grounded in OOP principles.',
-    ],
-    tech: ['C++', 'SFML', 'OOP', 'Game Logic', 'Git'],
-    metrics: [{ label: 'Engine', value: 'C++ / SFML' }],
-    links: [
-      {
-        label: 'GitHub Repository',
-        url: 'https://github.com/Laiba-Tahir29/chess-game',
         primary: true,
       },
     ],

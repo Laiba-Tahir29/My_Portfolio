@@ -1,19 +1,45 @@
+import { useState } from 'react';
+
 interface ProjectVisualProps {
   projectId: string;
+  imageSrc?: string;
+  title?: string;
 }
 
-export function ProjectVisual({ projectId }: ProjectVisualProps) {
+export function ProjectVisual({ projectId, imageSrc, title }: ProjectVisualProps) {
+  const [imgError, setImgError] = useState(false);
+
+  if (imageSrc && !imgError) {
+    const isSquareBoard = projectId === 'chess-game';
+    return (
+      <div
+        className={`w-full h-44 border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden relative ${
+          isSquareBoard ? 'bg-[#1a1816] p-1.5' : 'bg-slate-900'
+        }`}
+      >
+        <img
+          src={imageSrc}
+          alt={title ? `${title} interface screenshot` : 'Project interface screenshot'}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          onError={() => setImgError(true)}
+          className={`w-full h-full transition-transform duration-300 group-hover:scale-[1.03] ${
+            isSquareBoard ? 'object-contain rounded-lg' : 'object-cover object-top'
+          }`}
+        />
+      </div>
+    );
+  }
+
   if (projectId === 'dermascan') {
     return (
-      <div className="w-full h-36 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-between gap-4 overflow-hidden">
-        {/* Visual Skin Gate + Classifier Diagram */}
+      <div className="w-full h-44 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-between gap-4 overflow-hidden">
         <svg
           viewBox="0 0 280 96"
           className="w-full h-full"
           role="img"
           aria-label="DermaScan dual-CNN pipeline diagram"
         >
-          {/* Input Frame */}
           <rect
             x="4"
             y="18"
@@ -28,12 +54,8 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="31" y="70" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[8px] font-mono">
             INPUT
           </text>
-
-          {/* Arrow 1 */}
           <path d="M62 48 H82" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" strokeDasharray="3 2" />
           <polygon points="82,45 88,48 82,51" className="fill-[#2563EB]" />
-
-          {/* MobileNetV2 Gate */}
           <rect
             x="92"
             y="22"
@@ -49,12 +71,8 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="124" y="58" textAnchor="middle" className="fill-[#2563EB] dark:fill-[#60A5FA] text-[8px] font-mono">
             SKIN GATE
           </text>
-
-          {/* Arrow 2 */}
           <path d="M160 48 H180" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" strokeDasharray="3 2" />
           <polygon points="180,45 186,48 180,51" className="fill-[#2563EB]" />
-
-          {/* EfficientNetB3 Output Bars */}
           <rect
             x="190"
             y="14"
@@ -81,8 +99,7 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
 
   if (projectId === 'clinical-ai') {
     return (
-      <div className="w-full h-36 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden">
-        {/* SHAP Feature Attribution Mini Chart */}
+      <div className="w-full h-44 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden">
         <svg
           viewBox="0 0 280 96"
           className="w-full h-full"
@@ -92,10 +109,7 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="8" y="16" className="fill-slate-500 dark:fill-slate-400 text-[8px] font-mono">
             SHAP FEATURE ATTRIBUTION
           </text>
-          {/* Baseline */}
           <line x1="120" y1="24" x2="120" y2="86" className="stroke-slate-300 dark:stroke-slate-700" strokeWidth="1" />
-
-          {/* Bar 1 (+ risk) */}
           <text x="8" y="37" className="fill-slate-700 dark:fill-slate-300 text-[8.5px] font-medium">
             Systolic BP
           </text>
@@ -103,8 +117,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="222" y="37" className="fill-[#2563EB] dark:fill-[#60A5FA] text-[8px] font-mono">
             +0.34
           </text>
-
-          {/* Bar 2 (+ risk) */}
           <text x="8" y="56" className="fill-slate-700 dark:fill-slate-300 text-[8.5px] font-medium">
             LDL Profile
           </text>
@@ -112,8 +124,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="192" y="56" className="fill-[#3B82F6] dark:fill-[#93C5FD] text-[8px] font-mono">
             +0.21
           </text>
-
-          {/* Bar 3 (- risk) */}
           <text x="8" y="75" className="fill-slate-700 dark:fill-slate-300 text-[8.5px] font-medium">
             Observed HDL
           </text>
@@ -128,8 +138,7 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
 
   if (projectId === 'flyrank-scoring') {
     return (
-      <div className="w-full h-36 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden">
-        {/* Precision@20 Comparison Chart */}
+      <div className="w-full h-44 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden">
         <svg
           viewBox="0 0 280 96"
           className="w-full h-full"
@@ -139,8 +148,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="8" y="16" className="fill-slate-500 dark:fill-slate-400 text-[8px] font-mono">
             PRECISION@20 BENCHMARK (79M WAREHOUSE)
           </text>
-
-          {/* Rule Baseline */}
           <text x="8" y="42" className="fill-slate-600 dark:fill-slate-400 text-[9px] font-medium">
             Rule Baseline
           </text>
@@ -149,8 +156,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <text x="244" y="43" className="fill-slate-600 dark:fill-slate-400 text-[9px] font-mono">
             20%
           </text>
-
-          {/* Random Forest */}
           <text x="8" y="70" className="fill-slate-900 dark:fill-white text-[9px] font-semibold">
             Random Forest
           </text>
@@ -164,9 +169,8 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
     );
   }
 
-  // Sequence-Based Anomaly Detection
   return (
-    <div className="w-full h-36 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden">
+    <div className="w-full h-44 bg-slate-100 dark:bg-[#0B1120] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex items-center justify-center overflow-hidden">
       <svg
         viewBox="0 0 280 96"
         className="w-full h-full"
@@ -176,7 +180,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
         <text x="8" y="16" className="fill-slate-500 dark:fill-slate-400 text-[8px] font-mono">
           SEQUENCE SURPRISAL / ANOMALY THRESHOLD
         </text>
-        {/* Threshold line */}
         <line
           x1="8"
           y1="42"
@@ -189,8 +192,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
         <text x="218" y="38" className="fill-amber-600 dark:fill-amber-400 text-[7.5px] font-mono">
           THRESHOLD
         </text>
-
-        {/* Sequence waveform */}
         <polyline
           fill="none"
           strokeWidth="2"
@@ -199,8 +200,6 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           className="stroke-[#2563EB] dark:stroke-[#60A5FA]"
           points="10,74 34,68 58,72 82,63 106,70 130,24 154,67 178,73 202,59 226,28 250,71 270,66"
         />
-
-        {/* Highlighted Anomaly Peaks */}
         <circle cx="130" cy="24" r="4.5" className="fill-rose-500" />
         <circle cx="226" cy="28" r="4.5" className="fill-rose-500" />
       </svg>

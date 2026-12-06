@@ -95,7 +95,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 >
                   <div style={{ transform: 'translateZ(16px)' }}>
                     <div className="mb-5">
-                      <ProjectVisual projectId={project.id} />
+                      <ProjectVisual
+                        projectId={project.id}
+                        imageSrc={project.imageSrc}
+                        title={project.title}
+                      />
                     </div>
 
                     <div className="flex items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 mb-2">
@@ -192,6 +196,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     className="h-full group cursor-pointer bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-slate-900 dark:hover:border-slate-500 rounded-2xl p-5 flex flex-col justify-between transition-colors shadow-[0_12px_30px_-12px_rgba(15,23,42,0.07)] dark:shadow-[0_16px_36px_-14px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
                   >
                     <div style={{ transform: 'translateZ(14px)' }}>
+                      {project.imageSrc && (
+                        <div className="mb-4">
+                          <ProjectVisual
+                            projectId={project.id}
+                            imageSrc={project.imageSrc}
+                            title={project.title}
+                          />
+                        </div>
+                      )}
+
                       <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
                         <span>{project.categoryLabel}</span>
                         {project.metrics[0] && (

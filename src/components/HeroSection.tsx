@@ -184,9 +184,13 @@ export function HeroSection({
                     })}
                   </div>
 
-                  {/* Live Visual SVG Blueprint */}
+                  {/* Live Visual Preview / Blueprint */}
                   <div className="mb-5">
-                    <ProjectVisual projectId={activeProject.id} />
+                    <ProjectVisual
+                      projectId={activeProject.id}
+                      imageSrc={activeProject.imageSrc}
+                      title={activeProject.title}
+                    />
                   </div>
 
                   <h2 className="font-display text-lg md:text-xl font-semibold tracking-tight text-white mb-1.5">
