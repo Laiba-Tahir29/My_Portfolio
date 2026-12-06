@@ -2,8 +2,6 @@
 
 A personal portfolio website showcasing my projects, skills, internships, and achievements in machine learning, generative AI, and full-stack development.
 
-**Live site:** [ADD YOUR LIVE LINK HERE]
-
 ## About
 
 I am a Computer Science student at Bahria University (CGPA 3.8/4.0) interested in machine learning, computer vision, medical imaging, and generative AI. This site brings together my work, including DermaScan, an AI skin disease screening assistant, and other projects across ML and web development.
@@ -13,7 +11,7 @@ I am a Computer Science student at Bahria University (CGPA 3.8/4.0) interested i
 - Responsive layout for desktop and mobile
 - Projects section with tools used and GitHub links
 - Experience, skills, and achievements
-- [ADD ANY FEATURE, e.g., AI chat assistant powered by Gemini]
+
 
 ## Tech Stack
 
